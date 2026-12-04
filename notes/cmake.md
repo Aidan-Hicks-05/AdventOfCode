@@ -219,6 +219,38 @@ directory, rather than the source directory.
 - Do not commit generated build directories.
 - Enable compiler warnings to help identify mistakes.
 
+### 5.6. Building Individual Targets
+
+```bash
+cmake --build build --target aoc2026_day01
+```
+
+Builds a specific target and its dependencies rather
+than building every target in the project.
+
+### 5.7. Incremental Builds
+
+```bash
+cmake --build build
+```
+
+The build system determines which source files have
+changed and rebuilds the necessary components.
+
+It is not necessary to manually configure CMake again
+after every modification to a source file.
+
+### 5.8. Running Executables with Arguments
+
+```bash
+./build/2026/aoc2026_day01 2026/day01/input.txt
+```
+
+Command-line arguments are passed to the executable
+at runtime, rather than during compilation.
+
+Changing the input file does not require recompilation.
+
 ## Useful References
 
 - [CMake Documentation](https://cmake.org/documentation/)

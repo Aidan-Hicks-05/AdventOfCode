@@ -50,3 +50,6 @@ provided through command-line arguments.
 - [Git Documentation](https://git-scm.com/doc)
 - [CMake Documentation](https://cmake.org/documentation/)
 - [C Reference](https://en.cppreference.com/w/c)
+- [Git and GitHub](notes/git.md)
+- [CMake](notes/cmake.md)
+- [C Programming](notes/c.md)

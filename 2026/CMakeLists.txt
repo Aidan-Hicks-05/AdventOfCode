@@ -1,0 +1,1 @@
+add_executable(aoc2026_day01 day01/main.c)

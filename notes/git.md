@@ -218,6 +218,150 @@ git log --oneline
 - Commits are stored locally until pushed.
 - Commit small, meaningful changes regularly.
 
+## 6. SSH Authentication
+
+SSH (Secure Shell) allows secure authentication
+between a local machine and a remote service.
+
+### 6.1. Check for Existing SSH Keys
+
+```bash
+ls -la ~/.ssh
+```
+
+### 6.2. Generate an SSH Key Pair
+
+```bash
+ssh-keygen -t ed25519 -C "your-email@example.com"
+```
+
+| File | Description |
+|---|---|
+| `~/.ssh/id_ed25519` | Private key. |
+| `~/.ssh/id_ed25519.pub` | Public key. |
+
+Never share a private key or overwrite an existing
+key without understanding its purpose.
+
+### 6.3. Configure the SSH Agent
+
+Start the SSH agent:
+
+```bash
+eval "$(ssh-agent -s)"
+```
+
+Load the private key:
+
+```bash
+ssh-add ~/.ssh/id_ed25519
+```
+
+List loaded keys:
+
+```bash
+ssh-add -l
+```
+
+### 6.4. Register the Public Key
+
+Display the public key:
+
+```bash
+cat ~/.ssh/id_ed25519.pub
+```
+
+Add the public key to GitHub through:
+
+Settings > SSH and GPG keys > New SSH key
+
+### 6.5. Test Authentication
+
+```bash
+ssh -T git@github.com
+```
+
+Verify GitHub's host fingerprint when connecting
+for the first time.
+
+A successful response confirms that GitHub
+recognises the SSH key.
+
+## 7. Remote Repositories
+
+### 7.1. Add a Remote Repository
+
+```bash
+git remote add origin <repository-url>
+```
+
+Registers a remote repository with the local
+Git repository.
+
+### 7.2. Display Remote Repositories
+
+```bash
+git remote -v
+```
+
+Displays configured remote repositories and
+their addresses.
+
+### 7.3. Push Changes
+
+First push:
+
+```bash
+git push -u origin main
+```
+
+Subsequent pushes:
+
+```bash
+git push
+```
+
+The `-u` flag sets the upstream tracking branch.
+
+Only committed changes are transferred when pushing.
+
+### 7.4. Retrieve Remote Changes
+
+Download remote changes without integrating them:
+
+```bash
+git fetch
+```
+
+Download and integrate remote changes:
+
+```bash
+git pull
+```
+
+### 7.5. Key Terminology
+
+| Term | Definition |
+|---|---|
+| Remote | A repository hosted elsewhere. |
+| Origin | Conventional name for the primary remote. |
+| Upstream | Remote branch associated with a local branch. |
+| Push | Transfer local commits to a remote repository. |
+| Fetch | Retrieve remote commits without integrating them. |
+| Pull | Retrieve and integrate remote changes. |
+| SSH | Secure protocol used for authentication and communication. |
+
+### 7.6. Everyday Git Workflow
+
+```bash
+git status
+git diff
+git add .
+git diff --staged
+git commit -m "Descriptive commit message"
+git push
+```
+
 ## Useful References
 
 - [Git Documentation](https://git-scm.com/doc)

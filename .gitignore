@@ -1,0 +1,26 @@
+# Advent of Code puzzle inputs
+input.txt
+input_*.txt
+example.txt
+
+# CMake build directories
+build/
+cmake-build-*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Compiled C files
+*.o
+*.a
+*.so
+*.out
+
+# VS Code configuration
+.vscode/
+
+# Debugging files
+core
+core.*
